@@ -31,8 +31,8 @@
         "locator": "Problems and Results on Combinatorial Number Theory III (1977), section 3, printed p. 50, density question at two powers. Erdős Problems, No. 9, positive upper density.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the density question and credited Andrzej Schinzel with infinitude in 1977. Roger Crocker published an infinitude proof in 1971. Hao Pan proved a quantitative lower bound in 2011. The Formal Conjectures Authors formalized the density statement. Linmiao Xu formalized the infinitude theorem.",
-        "revision": "bf61d36ea6f4666c8c10c3de1c9eff86be573829",
-        "sha256": "a45f516af55453dfe91e07e66526d310ec033555d299cdeb4a0588573a1cdaa3"
+        "revision": "4b9f70c9abe6b92505f23efae2afbdbaf0a1b175",
+        "sha256": "5042da641b98ba978bad862d4d7e98f8bc8f1d9aa2fbbc25b3506f2b11f40437"
       },
       "state": "preparing",
       "target_digest": "c99ee21e5e9f9f722bcbe78c594c43e4bfec8a56d0bbc7d76e31c7366b341f53"
