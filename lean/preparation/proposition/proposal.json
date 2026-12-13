@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be the set of positive odd integers $n$",
+      "id": "odd-domain",
+      "lean_fragment": "let A : Set ℕ := {n | Odd n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "其中 $p$ 为素数，$k,\\ell$ 为非负整数。",
+      "id": "prime-and-integer-exponents",
+      "lean_fragment": "∃ p k l : ℕ, Nat.Prime p ∧ n = p + 2 ^ k + 2 ^ l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which there are no prime $p$ and nonnegative integers $k,\\ell$ satisfying $n=p+2^k+2^\\ell$",
+      "id": "exception-membership",
+      "lean_fragment": "let A : Set ℕ := {n | Odd n ∧ ¬ ∃ p k l : ℕ, Nat.Prime p ∧ n = p + 2 ^ k + 2 ^ l}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "允许两个指数相同，也允许 $2^0=1$。",
+      "id": "equal-and-zero-exponents",
+      "lean_fragment": "∃ p k l : ℕ, Nat.Prime p ∧ n = p + 2 ^ k + 2 ^ l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density is taken among all positive integers.",
+      "id": "density-denominator",
+      "lean_fragment": "(fun N : ℕ => ((A ∩ Set.Iio N).ncard : ℝ) / (N : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "上渐近密度取下式。\n$$\\limsup_{N\\to\\infty}\\frac{\\#(A\\cap\\{1,\\ldots,N\\})}{N}$$",
+      "id": "upper-asymptotic-density",
+      "lean_fragment": "Filter.atTop.limsup (fun N : ℕ => ((A ∩ Set.Iio N).ncard : ℝ) / (N : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the upper asymptotic density of $A$ positive?",
+      "id": "positive-upper-density",
+      "lean_fragment": "0 < Filter.atTop.limsup (fun N : ℕ => ((A ∩ Set.Iio N).ncard : ℝ) / (N : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b9f70c9abe6b92505f23efae2afbdbaf0a1b175",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes all representation parameters, including zero and coincident exponents. A proof establishes positive upper density. A disproof establishes upper density zero, since the counting ratios are nonnegative.",
+      "credit": "Paul Erdős posed the density question in 1977 and credited Andrzej Schinzel with infinitude. Roger Clement Crocker published an infinitude proof in 1971, Hao Pan proved a quantitative counting lower bound in 2011, and Linmiao Xu formalized infinitude. The Formal Conjectures Authors formalized the upper-density question.",
+      "motivation": "Erdős asked how common odd integers are that cannot be written as a prime plus powers of two. Problem 9 asks whether, with two powers, the exceptions occupy a fixed positive fraction up to arbitrarily large cutoffs.",
+      "statement": "Let $A$ be the set of positive odd integers $n$ for which there are no prime $p$ and nonnegative integers $k,\\ell$ satisfying $n=p+2^k+2^\\ell$. Is the upper asymptotic density of $A$ positive?\n\nUse the following upper asymptotic density.\n$$\\limsup_{N\\to\\infty}\\frac{\\#(A\\cap\\{1,\\ldots,N\\})}{N}$$",
+      "title": "Erdős Problem 9 on the upper density of exceptions to prime plus two powers of two"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定表示的全部参数，包括零指数和两个相同的指数。证明即确立上密度为正。由于计数比例非负，否证即确立上密度为零。",
+      "credit": "Paul Erdős 于 1977 年提出密度问题，并把无穷性归功于 Andrzej Schinzel。Roger Clement Crocker 于 1971 年发表无穷性证明，Hao Pan 于 2011 年给出定量计数下界。Linmiao Xu 形式化了无穷性，Formal Conjectures 作者团队形式化了上密度问题。",
+      "motivation": "Erdős 问不能写成素数加二的幂的奇数有多常见。第 9 题取两个幂，问是否存在一个固定的正比例，使例外奇数在任意晚的某些截点前都至少占这个比例。",
+      "statement": "设 $A$ 为所有不能写成 $n=p+2^k+2^\\ell$ 的正奇数 $n$ 所成的集合，其中 $p$ 为素数，$k,\\ell$ 为非负整数。$A$ 的上渐近密度是否为正？\n\n上渐近密度取下式。\n$$\\limsup_{N\\to\\infty}\\frac{\\#(A\\cap\\{1,\\ldots,N\\})}{N}$$",
+      "title": "不能表示为素数加两个二的幂的奇数的上密度（Erdős 第 9 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-205912-33CE-ErdosNineExceptionalOddIntegersPositiveUpperDensity",
+  "review_scope": {
+    "boundary_cases": "允许 2⁰ 和 k=l，允许素数 2。0 不属于 A，1、3 属于 A，5=3+1+1 不属于 A。单点 N=0 及计数上端点差异在上极限中消失。1977 年至多两幂的单幂情形由对角指数吸收，2⁰ 的奇数单幂情形至多额外去掉 3。若允许空和，额外去掉的奇素数仍为零密度。",
+    "correspondence": {
+      "conclusion": "目标严格要求上密度为正。比值非负，所以否定恰好给出上密度为零，并等价于比例趋于零。",
+      "correspondence": "冻结目标将 Erdos9A 内联，将默认在自然数上定义的 Set.upperDensity 展开为相同的 limsup 和计数比。正整数版使用 1≤n≤N，Lean 使用 0≤n<N 且 A 排除零。两个比例之差至多 1/N。",
+      "definitions": "A 由 n∈ℕ 的奇性及不存在素数 p 与非负指数 k,l 满足 n=p+2ᵏ+2ˡ 定义。上密度是实数计数比的 limsup。",
+      "hypotheses": "正奇数、通常素数和任意两个非负整数指数。p=2、任一指数为零及指数相同都可参与表示。以全体正整数归一化。",
+      "reviewer": "site-review-sP0xLO6qGwoZfNdaysZhCR0nnBYTe3YcE1WnpE0N44Y",
+      "scope": "1977 年第 50 页整段同时问所有 r、无穷性、密度和无限等差数列，原文用 density 一词。E9 明确取 r=2 的上密度是非问。1980 年第 96 页 “I conjecture that almost all odd numbers are of the form” 随后列出同一个两幂表示，其密度断言对应 E9 的否定。 [1977 论文](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [E9](https://www.erdosproblems.com/9#content) [1980 论文](https://old.renyi.hu/~p_erdos/1980-03.pdf#page=8)",
+      "source_statement": "Paul Erdős，Problems and Results on Combinatorial Number Theory III，Number Theory Day，LNM 626，Springer 1977，印刷页 43–72，DOI 10.1007/BFb0063064。第 3 节印刷页 50（PDF 第 8 页）原句为 “The following question seems very difficult: Is it true that for every r there are infinitely many odd integers not the sum of a prime and r or fewer powers of 2? Is the density of these integers positive? Do they contain an infinite arithmetic progression?” 冻稿对照 Erdős Problems #9 的原句 “Let $A$ be the set of all odd integers $\\geq 1$ not of the form $p+2^{k}+2^l$ (where $k,l\\geq 0$ and $p$ is prime). Is the upper density of $A$ positive?” [1977 论文](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [出版社书目](https://doi.org/10.1007/BFb0063064) [E9](https://www.erdosproblems.com/9#content)"
+    },
+    "dependencies": "冻结文件只 import Mathlib。固定的 Formal Conjectures 源码和 Xu 实现均按所引提交比对原字节。审核为数学与来源核对。 [上游目标](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/9.lean#L73-L79) [上游密度](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Data/Set/Density.lean#L28-L49) [Xu 实现](https://github.com/linrock/math-proofs/blob/de08009e59829727653bfa20b8d8f7ed1b1baf79/erdos-9/Proofs/Erdos9Unified435.lean#L1720-L1789)",
+    "domains": "n,p,k,l,N 取自然数，奇性把 n 限于正奇数。分子由有限集合的自然数基数转换成实数，分母 N 也转换成实数。",
+    "nonvacuity": "计数区间对每个 N 有限，实数计数比在 [0,1] 中。proof 对任意大截点给出统一正下界的子序列，disproof 确立尾部比例趋零。",
+    "preparer": "site-publication-4b9f70c9abe6b92505f23efae2afbdbaf0a1b175",
+    "reviewer": "site-review-sP0xLO6qGwoZfNdaysZhCR0nnBYTe3YcE1WnpE0N44Y",
+    "source_sha256": "5042da641b98ba978bad862d4d7e98f8bc8f1d9aa2fbbc25b3506f2b11f40437",
+    "target_digest": "c99ee21e5e9f9f722bcbe78c594c43e4bfec8a56d0bbc7d76e31c7366b341f53"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problems and Results on Combinatorial Number Theory III (1977), section 3, printed p. 50, density question at two powers. Erdős Problems, No. 9, positive upper density.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the density question and credited Andrzej Schinzel with infinitude in 1977. Roger Crocker published an infinitude proof in 1971. Hao Pan proved a quantitative lower bound in 2011. The Formal Conjectures Authors formalized the density statement. Linmiao Xu formalized the infinitude theorem.",
+    "revision": "4b9f70c9abe6b92505f23efae2afbdbaf0a1b175",
+    "sha256": "5042da641b98ba978bad862d4d7e98f8bc8f1d9aa2fbbc25b3506f2b11f40437"
+  },
+  "source_digest": "5042da641b98ba978bad862d4d7e98f8bc8f1d9aa2fbbc25b3506f2b11f40437",
+  "sources": {
+    "README.md": {
+      "sha256": "5042da641b98ba978bad862d4d7e98f8bc8f1d9aa2fbbc25b3506f2b11f40437"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet A : Set ℕ := {n | Odd n ∧ ¬ ∃ p k l : ℕ, Nat.Prime p ∧ n = p + 2 ^ k + 2 ^ l}\n0 < Filter.atTop.limsup (fun N : ℕ => ((A ∩ Set.Iio N).ncard : ℝ) / (N : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "c99ee21e5e9f9f722bcbe78c594c43e4bfec8a56d0bbc7d76e31c7366b341f53"
+  },
+  "target_id": "proposition"
+}
