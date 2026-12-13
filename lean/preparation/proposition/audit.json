@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0 不在 A 中，1 和 3 在 A 中。素数至少为 2，每个二的幂至少为 1，因此任何表示至少为 4。",
+      "clause": "odd-domain",
+      "conclusion": "密度只统计正奇数中的例外，偶数不会计入分子。",
+      "definitions": "A 是 Set ℕ。Odd n 选出 n 的奇性，合取的另一项选出表示失败者。英文句首和中文题面的“正奇数”一致。",
+      "dependencies": "Mathlib 的自然数与 Odd。固定上游 Erdos9A 使用同一谓词。",
+      "hypotheses": "没有关于 n 大小的额外假设。n=0 由奇性排除。",
+      "nonvacuity": "A 至少包含 1 和 3。5=3+1+1，故 A 是正奇数集的真子集。",
+      "quantifiers": "集合对每个自然数 n 定义成员资格。形如 2m+1 的自然数恰是正奇数。",
+      "scope_and_credit": "1977 年 Erdős 在第 3 节印刷页 50 明说 odd integers，Bloom #9 进一步写明 ≥1。 [原论文](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [E9](https://www.erdosproblems.com/9#content)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 和 1 不能充当 p。恰一个指数为零时，奇数 n 的表示只能用 p=2。例如 7=2+1+4 是被允许的三元组。",
+      "clause": "prime-and-integer-exponents",
+      "conclusion": "中文列出的 p、k、ℓ 的范围和目标等式精确对应内部存在命题。",
+      "definitions": "Nat.Prime p 使用通常的正整数素性，2 的幂与加法均在 ℕ 中。",
+      "dependencies": "Mathlib 的 Nat.Prime、自然数幂和相等。Erdos9A 的表示谓词使用同样三元组。",
+      "hypotheses": "p 可以是 2，两个指数独立取遍非负整数。表示式没有素数幂、指数排序或相异性要求。",
+      "nonvacuity": "5=3+2⁰+2⁰ 给出一组满足全部条件的三元组。",
+      "quantifiers": "给定 n，只要存在一组三元组 (p,k,l) 满足素性和等式，就构成一个表示。",
+      "scope_and_credit": "Bloom 的第 9 题明定 p 为素数和 k,l≥0。Pan 的期刊版另研究把素数扩大为素数幂后的例外。 [E9](https://www.erdosproblems.com/9#content) [Pan 定理 1.1](https://www.impan.pl/shop/publication/transaction/download/product/83300?download.pdf#page=2)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一 n 可具有多种表示。找到一组无效参数或限制只找部分参数，不能确定 n 属于 A。",
+      "clause": "exception-membership",
+      "conclusion": "任意一种有效表示即可将该数排除。固定目标计数的是所有表示均失败的奇数。",
+      "definitions": "A 是表示集合在正奇数内部的补集。奇性与不可表示同时成立才计入。",
+      "dependencies": "Mathlib 的 Set、Odd 和 Nat.Prime。固定上游 Erdos9A 与集合体中各符号的作用域相同。",
+      "hypotheses": "素性和表示等式都在被否定的存在量词内部。",
+      "nonvacuity": "1 与 3 的所有候选参数都失败，5 有有效表示。成员资格既可成立也可失败。",
+      "quantifiers": "n 在集合外层绑定。¬∃ 同时否定所有可选的 p、k、l，等价于对各素数及各指数对均不等。",
+      "scope_and_credit": "Erdős 1977 年在密度问后提及 Schinzel 的无穷性结果。Linmiao Xu 在固定提交中给出此 A 的无穷性声明 variants.infinite。 [原论文](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [Xu 声明](https://github.com/linrock/math-proofs/blob/de08009e59829727653bfa20b8d8f7ed1b1baf79/erdos-9/Solution.lean#L20-L26)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "5=3+1+1，但用两个正指数时 5 无法表示。Crocker 定理 I 原文要求正指数，其构造取 n≡15 (mod 16)。一零一正时 n=3+2ʲ 不会落入该剩余类。两零归并为该构造已排除的单幂 2¹。",
+      "clause": "equal-and-zero-exponents",
+      "conclusion": "原句中至多两个幂与 E9 恰好两个幂对目标上密度等价。一个幂 2ʲ 在 j≥1 时可拆成两个 2ʲ⁻¹。若允许一个 2⁰，p+1 为奇数只会额外表示 3。若将零个幂也计入，还只额外去掉零密度的奇素数。",
+      "definitions": "2⁰=1。同指数给出 2ᵏ+2ᵏ=2ᵏ⁺¹，交换指数不影响表示。",
+      "dependencies": "自然数幂和奇偶性。关于零个幂的释义只用素数密度为零这一标准结果。Xu 的 crockerN_mem_erdos9A 明确处理零指数。",
+      "hypotheses": "无 k≠l、k<l 或正指数限制。奇性约束施加给结果 n。",
+      "nonvacuity": "指数零确实改变有限点的成员判定。固定 E9 的集合按其原样保留此边界。",
+      "quantifiers": "k,l 独立遍历 ℕ，含 (0,0)、(0,l)、(k,0) 和所有对角 k=l。",
+      "scope_and_credit": "1977 年原问是 r or fewer，E9 明确取两个并允许零指数。Crocker 原刊定理见印刷页 103，扩展所用的剩余类见印刷页 105–106。 [原论文](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [Crocker](https://msp.org/pjm/1971/36-1/p09.xhtml) [Xu 构造](https://github.com/linrock/math-proofs/blob/de08009e59829727653bfa20b8d8f7ed1b1baf79/erdos-9/Proofs/Erdos9Unified435.lean#L1720-L1789)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每个 A∩Iio N 有限。Lean 使用小于 N，冻稿使用至多 N。0∉A，两种分子最多差 1。",
+      "clause": "density-denominator",
+      "conclusion": "单位是全体正整数中的比例。用奇数个数作分母会把极限上界乘以 2，因而保持是否为正及是否为零。",
+      "definitions": "分子是 A∩Iio N 的 ncard，先转为 ℝ 再除以 N。Iio N 上一共有 N 个自然数，正整数版的 1 至 N 也恰有 N 项。",
+      "dependencies": "Mathlib 的 Set.Iio、Set.ncard、实数除法和类型转换。上游 partialDensity 默认 A=univ，分母 (univ∩Iio N).ncard=N。 [上游密度定义](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Data/Set/Density.lean#L28-L49)",
+      "hypotheses": "N>0 时普通实除。N=0 在 Lean 中分母为零的单点按域运算得到 0，最终尾部不受影响。",
+      "nonvacuity": "计数比例全程非负且至多为 1，ncard 在这里确实计算有限交集。",
+      "quantifiers": "对每个截点 N∈ℕ 形成一个实数比例，N 随后趋于无穷。",
+      "scope_and_credit": "两种语言都指定以全体正整数为基准。Erdős 1980 年第 96 页的 almost all odd numbers 若用正奇数归一化，零密度的结论相同。 [1980 年原文](https://old.renyi.hu/~p_erdos/1980-03.pdf#page=8)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "变动有限多个初值或删去 N=0 对 limsup 无影响。有限成员检查不能决定尾部行为。",
+      "clause": "upper-asymptotic-density",
+      "conclusion": "对 N>0，两个端点约定的比例差至多 1/N。它趋于零，故两个 limsup 相等。",
+      "definitions": "中文展示公式与英文相同，均为计数除以 N 后取上极限。Lean 展开固定上游 Set.upperDensity 的默认参数。",
+      "dependencies": "Mathlib 的 Filter.atTop.limsup、ncard 及 ℝ。固定上游定义为同一滤子下的比例上极限。 [上游密度定义](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Data/Set/Density.lean#L28-L49)",
+      "hypotheses": "比例有共同的上界和下界，因此实数 limsup 具有通常的含义。无需预先知道自然密度存在。",
+      "nonvacuity": "atTop 在 ℕ 上有任意大的截点。实数比值既没有自然数取整，也没有无限集合计数的歧义。",
+      "quantifiers": "atTop 指所有充分大的自然数截点，limsup 衡量可在任意晚截点逼近的最高比例。",
+      "scope_and_credit": "1977 年的文字是 density。上极限的确切解释由第 9 题正文和 Formal Conjectures 该条目标明确给出。KaTeX 0.19.1 在严格模式下成功渲染冻稿中英文各 8 处，其中各有 1 处独立公式。 [E9](https://www.erdosproblems.com/9#content) [上游声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/9.lean#L73-L79)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正上密度无需正下密度。若有无限等差数列，会得到正下密度进而得到肯定回答。无穷性或任意固定 ε>0 的 Ω(N^(1−ε)) 下界均不足以确定 0<limsup。",
+      "clause": "positive-upper-density",
+      "conclusion": "proof 给出上密度为正的肯定答案。disproof 给出 limsup≤0，结合非负性得到上密度为 0。由于比例非负，否证也蕴含比例趋于 0，对应几乎所有正奇数可表示。",
+      "definitions": "严格不等式 0<limsup 固定 E9 所问的是或否，每个比例都非负。",
+      "dependencies": "Mathlib 的实数序与 limsup。Erdos9.erdos_9 固定声明的正文为 sorry，只提供目标。Xu 的固定 variants.infinite 有证明体，类型只给出 A.Infinite。 [上游声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/9.lean#L73-L79) [Xu 声明](https://github.com/linrock/math-proofs/blob/de08009e59829727653bfa20b8d8f7ed1b1baf79/erdos-9/Solution.lean#L20-L26)",
+      "hypotheses": "证明或否证均使用同一个封闭的 wishpool_target_prop。密度存在性、计算具体密度以及等差数列属于其他命题。",
+      "nonvacuity": "有界非负比值允许上极限为 0，也允许为正。已知的稀疏构造和计数下界均与这两种情况相容。",
+      "quantifiers": "P 等价于存在 ε>0，使每个截点 M 之后总有某个 N≥M 的计数比至少为 ε。¬P 等价于对每个 ε>0，充分大的 N 上计数比皆小于 ε。",
+      "scope_and_credit": "Pan 定理 1.1 是素数幂版的计数下界，并由子集关系导出 A 的下界。除以 N 后所保证的量趋于 0。Ding 的 v6 定理 1.5 是素数加单个取整幂，定理 1.6 是平方自由数加取整幂且对几乎处处实基数成立，均不覆盖本题。 [Pan](https://www.impan.pl/shop/publication/transaction/download/product/83300?download.pdf#page=2) [Ding v6](https://arxiv.org/html/2503.22700v6#S1.Thmtheorem6)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d726ddf98cb177dce0f6d915e83f5e8db7fd4162004dbb39af80a5609bba997c",
+  "repository": "lean4human/L4H-20261212-205912-33CE-ErdosNineExceptionalOddIntegersPositiveUpperDensity",
+  "reviewer_operation": "site-review-sP0xLO6qGwoZfNdaysZhCR0nnBYTe3YcE1WnpE0N44Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理详情与审核坐标同为 revision 3，sourceRevision 4b9f70c9abe6b92505f23efae2afbdbaf0a1b175。冻结 Target.lean 的 SHA-256 为 c99ee21e5e9f9f722bcbe78c594c43e4bfec8a56d0bbc7d76e31c7366b341f53，文件中的命题体与管理详情逐字对应。README 的 SHA-256 为 5042da641b98ba978bad862d4d7e98f8bc8f1d9aa2fbbc25b3506f2b11f40437。KaTeX 0.19.1 对实际冻稿两种语言各 7 个行内表达式及 1 个展示式完成严格解析与 HTML/MathML 渲染。\n\n原提问者由出版社书目和讲义首页确认为 Paul Erdős，所引版本为 Springer 1977。Rényi 原件 PDF 摘要为 8fc7f48707af5c2536e792226c9e14505fc05cd46078e0c6e05a00810f8229ea。第 3 节印刷页 50 的第二问原句是 “Is the density of these integers positive?” 前一句限定奇数、一个素数和至多 r 个二的幂，后一句另问无限等差数列。清单条目 E9 与 Bloom 第 9 题正文都精确问两个幂时的正上密度。单幂拆分及可能增加的零密度例外保证 r=2 的计数密度不变。形式化保持 E9 的上密度语义。 [原论文](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [E9](https://www.erdosproblems.com/9#content)\n\n同版 content.references 按零基索引核对。第 0 条承载原问与 origin，proposers 和 sourceYear 有据。第 1 条为 Erdős 1980 年 Annals of Discrete Mathematics 6 的第 96 页重述，给出几乎所有奇数可表示的猜想。第 2 条的 open-as-of 与 Bloom 编目数据 state=open、last_update=2025-08-31 相符，当前第 9 题正文仍列同一问。 [原论文](https://users.renyi.hu/~p_erdos/1977-27.pdf#page=8) [1980 论文](https://old.renyi.hu/~p_erdos/1980-03.pdf#page=8) [固定状态数据](https://github.com/teorth/erdosproblems/blob/94ee21c86da70595f52f97b8e50eab170d969d01/data/problems.yaml#L155-L171) [E9](https://www.erdosproblems.com/9#content)\n\n第 3 条是 Crocker 的期刊版定理 I 与构造。印刷页 103 表述正指数版，页 105–107 的构造连同模 16 边界即可推出非负指数版无穷性。Erdős 1977 年另记 Schinzel 的无穷性归功。第 4 条以 Pan 的 Acta Arithmetica 148 (2011), 55–61 为准，印刷页 56 的定理 1.1 给出至少 c·x·exp(−C·log x·log log log log x/log log log x) 个素数幂版例外，质数版得到同一下界。该下界除以 x 趋零。Chen、Feng、Templier 2008 年关于 Fermat 数的估计以及 Ding 2026 年 12 月 1 日的 arXiv:2503.22700v6 也未给出此固定目标任一方向的答案。Ding 的 prime 结果只用一个幂，双幂结果改用平方自由数和几乎处处的实基数。 [Crocker](https://msp.org/pjm/1971/36-1/p09.xhtml) [Pan 定理 1.1](https://www.impan.pl/shop/publication/transaction/download/product/83300?download.pdf#page=2) [Chen、Feng、Templier](https://www.impan.pl/shop/publication/transaction/download/product/82313?download.pdf#page=2) [Ding v6](https://arxiv.org/html/2503.22700v6#S1.Thmtheorem6)\n\n第 5 条是 Formal Conjectures Authors 在 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos9.erdos_9，定位行 73–79 对应正文 sorry 的研究目标。第 6 条是 Linmiao Xu 在 de08009e59829727653bfa20b8d8f7ed1b1baf79 的 Erdos9.variants.infinite，调用 erdos9A_infinite 并覆盖零指数边界。上游注有 solution 链接的也是无穷性变体。第 1、3、4、5、6 条保持背景引用，整组引用均无完整 E9 解答，故不使用 prior-solution 或 written-proof。现有 open-question 登记和归功与证据相符。 [上游目标](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/9.lean#L73-L79) [Xu 声明](https://github.com/linrock/math-proofs/blob/de08009e59829727653bfa20b8d8f7ed1b1baf79/erdos-9/Solution.lean#L20-L26) [Xu 构造](https://github.com/linrock/math-proofs/blob/de08009e59829727653bfa20b8d8f7ed1b1baf79/erdos-9/Proofs/Erdos9Unified435.lean#L1720-L1789)\n\n设 d 为冻结计数比的 limsup。0≤d≤1，因而 proof 确认 d>0，disproof 确认 d=0。两方向直接回答 E9 的同一是非问。1977 年整段的其他子问另有量词或目标。",
+  "source_digest": "5042da641b98ba978bad862d4d7e98f8bc8f1d9aa2fbbc25b3506f2b11f40437",
+  "target_id": "proposition"
+}
